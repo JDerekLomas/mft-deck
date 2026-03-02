@@ -1,0 +1,780 @@
+{
+  "meta": {
+    "name": "Reframing Relationships",
+    "version": "1.0.0",
+    "description": "A two-player card game for couples and families to explore potential conflicts safely through counterfactual scenarios. Based on evidence-based marriage and family therapy approaches.",
+    "card_count": 63,
+    "categories": {
+      "life_domains": 10,
+      "four_horsemen": 4,
+      "antipatterns": 12,
+      "positive_patterns": 12,
+      "fundamental_needs": 13,
+      "spreads": 4,
+      "mode_cards": 4
+    },
+    "sources": [
+      "Gottman Method Couples Therapy",
+      "Emotionally Focused Therapy (EFT)",
+      "Desmet & Fokkinga (2020) - 13 Fundamental Psychological Needs",
+      "Bowen Family Systems Theory"
+    ],
+    "ai_instructions": "This deck is designed for couples to practice navigating difficult conversations before they become real conflicts. Draw cards to create counterfactual scenarios and practice healthy communication patterns."
+  },
+
+  "life_domains": [
+    {
+      "id": "domain-01",
+      "name": "Money & Finances",
+      "subtitle": "Resources",
+      "color": "#2d5a27",
+      "description": "Spending, saving, debt, financial goals, who earns, who decides.",
+      "keywords": ["money", "spending", "saving", "debt", "budget", "income"],
+      "question": "How do we make decisions about money together?",
+      "prompts": [
+        "Imagine we disagreed about a major purchase...",
+        "If one of us wanted to change how we budget...",
+        "What if we had very different ideas about saving for the future?"
+      ]
+    },
+    {
+      "id": "domain-02",
+      "name": "Intimacy & Sex",
+      "subtitle": "Desire",
+      "color": "#8b2942",
+      "description": "Wanting, being wanted. Who initiates, who feels horny, who needs more connection first. The vulnerable dance of desire.",
+      "keywords": ["intimacy", "sex", "desire", "closeness", "affection", "touch"],
+      "question": "How do we talk about what we want in bed?",
+      "prompts": [
+        "What if one of us is in the mood and the other isn't?",
+        "What if I want to try something new sexually?"
+      ]
+    },
+    {
+      "id": "domain-03",
+      "name": "Parenting & Children",
+      "subtitle": "Raising Kids",
+      "color": "#e07b39",
+      "description": "Discipline approaches, values to instill, time with kids, educational choices.",
+      "keywords": ["parenting", "children", "discipline", "education", "values", "family"],
+      "question": "How do we align on raising our children?",
+      "prompts": [
+        "Imagine we disagreed about how to handle a child's behavior...",
+        "If we had different views on screen time or bedtimes...",
+        "What if one of us felt the other was too strict or too lenient?"
+      ]
+    },
+    {
+      "id": "domain-04",
+      "name": "Household Labor",
+      "subtitle": "Teamwork",
+      "color": "#6b705c",
+      "description": "Chores, mental load, coordination, invisible work. Not just fairness—but how we work as a team.",
+      "keywords": ["chores", "housework", "mental-load", "fairness", "division", "tasks"],
+      "question": "How do we coordinate the work of running our life?",
+      "prompts": [
+        "What if one of us felt overwhelmed by the mental load?",
+        "How do we notice and appreciate invisible work?"
+      ]
+    },
+    {
+      "id": "domain-05",
+      "name": "Extended Family",
+      "subtitle": "Boundaries",
+      "color": "#7c3aed",
+      "description": "In-laws, family of origin, holidays, loyalty conflicts, setting boundaries.",
+      "keywords": ["in-laws", "family", "boundaries", "holidays", "loyalty", "parents"],
+      "question": "How do we navigate our families of origin together?",
+      "prompts": [
+        "Imagine my family did something that upset you...",
+        "If we disagreed about holiday plans...",
+        "What if one of us felt caught between partner and parents?"
+      ]
+    },
+    {
+      "id": "domain-06",
+      "name": "Work & Career",
+      "subtitle": "Ambition",
+      "color": "#1e40af",
+      "description": "Time at work, career changes, ambition, stress spillover, work-life balance.",
+      "keywords": ["work", "career", "job", "ambition", "stress", "balance"],
+      "question": "How do we support each other's work while protecting our relationship?",
+      "prompts": [
+        "Imagine work was taking too much time away from us...",
+        "If one of us wanted to make a major career change...",
+        "What if work stress was spilling into our home life?"
+      ]
+    },
+    {
+      "id": "domain-07",
+      "name": "Social Life & Friends",
+      "subtitle": "Connection",
+      "color": "#0891b2",
+      "description": "Time with friends, alone time, going out, social energy differences.",
+      "keywords": ["friends", "social", "alone-time", "going-out", "energy", "introvert"],
+      "question": "How do we balance togetherness with our individual social needs?",
+      "prompts": [
+        "Imagine one of us wanted more time with friends...",
+        "If we had different social energy levels...",
+        "What if one of us felt lonely while the other felt smothered?"
+      ]
+    },
+    {
+      "id": "domain-08",
+      "name": "Health & Lifestyle",
+      "subtitle": "Wellbeing",
+      "color": "#059669",
+      "description": "Exercise, eating habits, sleep, self-care, health concerns, lifestyle choices.",
+      "keywords": ["health", "exercise", "diet", "sleep", "self-care", "habits"],
+      "question": "How do we support each other's health while respecting autonomy?",
+      "prompts": [
+        "Imagine one of us was worried about the other's health...",
+        "If we had very different ideas about lifestyle...",
+        "What if concern for a partner felt like criticism?"
+      ]
+    },
+    {
+      "id": "domain-09",
+      "name": "Future Planning",
+      "subtitle": "Direction",
+      "color": "#4338ca",
+      "description": "Where to live, retirement, life goals, major decisions, different visions.",
+      "keywords": ["future", "goals", "planning", "retirement", "moving", "vision"],
+      "question": "How do we build a shared vision for our future?",
+      "prompts": [
+        "Imagine we had different ideas about where to live...",
+        "If our life goals seemed to be diverging...",
+        "What if one of us wanted a change the other wasn't ready for?"
+      ]
+    },
+    {
+      "id": "domain-10",
+      "name": "Technology & Attention",
+      "subtitle": "Presence",
+      "color": "#475569",
+      "description": "Phone use, screen time, being present, digital boundaries, feeling ignored.",
+      "keywords": ["phones", "screens", "attention", "presence", "distraction", "boundaries"],
+      "question": "How do we stay present with each other in a distracted world?",
+      "prompts": [
+        "Imagine one of us felt the other was always on their phone...",
+        "If screens were coming between us...",
+        "What if one of us felt they had to compete with technology for attention?"
+      ]
+    }
+  ],
+
+  "four_horsemen": [
+    {
+      "id": "horseman-01",
+      "name": "Criticism",
+      "subtitle": "The Attack",
+      "color": "#dc2626",
+      "description": "Attacking character instead of behavior. Listen for harsh tone, global accusations, and 'you always/never' language.",
+      "keywords": ["attack", "blame", "character", "always", "never", "accusation"],
+      "signs": [
+        "Harsh, accusing tone of voice",
+        "'You always...' or 'You never...'",
+        "Attacking who they are, not what they did"
+      ],
+      "antidote": "Gentle Start-Up: 'I feel worried when bills pile up. Can we look at the budget together?'"
+    },
+    {
+      "id": "horseman-02",
+      "name": "Contempt",
+      "subtitle": "The Poison",
+      "color": "#7c2d12",
+      "description": "Treating your partner with disrespect, mockery, sarcasm, eye-rolling, sneering. Communicating disgust. The greatest predictor of divorce.",
+      "keywords": ["disrespect", "mockery", "sarcasm", "eye-rolling", "disgust", "superiority"],
+      "signs": [
+        "Eye-rolling or sneering",
+        "Mocking or hostile humor",
+        "Name-calling or insults"
+      ],
+      "antidote": "Build Appreciation: 'I noticed you made dinner even though you were tired. Thank you.'"
+    },
+    {
+      "id": "horseman-03",
+      "name": "Defensiveness",
+      "subtitle": "The Shield",
+      "color": "#ca8a04",
+      "description": "Deflecting responsibility, making excuses, meeting complaint with counter-complaint. 'It's not my fault.' 'Yes, but you...'",
+      "keywords": ["excuses", "deflection", "counter-attack", "blame-shifting", "justification"],
+      "signs": [
+        "Making excuses",
+        "Cross-complaining",
+        "Yes-butting or denying"
+      ],
+      "antidote": "Take Responsibility: 'You're right, I forgot to call. I can see how that hurt you.'"
+    },
+    {
+      "id": "horseman-04",
+      "name": "Stonewalling",
+      "subtitle": "The Withdrawal",
+      "color": "#374151",
+      "description": "Withdrawing from interaction, shutting down, going silent, refusing to engage. Often a response to feeling overwhelmed.",
+      "keywords": ["withdrawal", "shutdown", "silence", "avoidance", "flooding", "overwhelm"],
+      "signs": [
+        "Turning away or walking out",
+        "Going silent mid-conversation",
+        "Acting busy or distracted"
+      ],
+      "antidote": "Self-Soothe: 'I'm flooded. Let me take 20 minutes to calm down, then let's continue.'"
+    }
+  ],
+
+  "antipatterns": [
+    {
+      "id": "anti-01",
+      "name": "Mind Reading",
+      "subtitle": "Assuming Intent",
+      "color": "#6366f1",
+      "description": "Assuming you know what your partner is thinking or feeling without asking. Attributing negative motives without evidence.",
+      "keywords": ["assumptions", "mind-reading", "projection", "intent"],
+      "example": "'You did that on purpose to hurt me.' 'I know you don't really care.' 'You're only doing that because...'",
+      "remedy": "Get curious. Ask: 'What were you thinking when...?'",
+      "insight": "Your story about their intent is a story—not a fact. Check it out.",
+      "practice": "When you catch yourself assuming, say: 'I'm making up that you feel... Is that true?'"
+    },
+    {
+      "id": "anti-02",
+      "name": "Kitchen Sinking",
+      "subtitle": "Everything at Once",
+      "color": "#8b5cf6",
+      "description": "Piling multiple complaints into one argument. Bringing up the past instead of focusing on the present issue.",
+      "keywords": ["past", "grievances", "piling-on", "overwhelm"],
+      "example": "'And another thing! You did the same thing last month, and at your mom's birthday, and...'",
+      "remedy": "One issue at a time. Save other topics for later conversations.",
+      "insight": "Ask yourself: What's the ONE thing I most need to address right now?"
+    },
+    {
+      "id": "anti-03",
+      "name": "Score Keeping",
+      "subtitle": "The Ledger",
+      "color": "#ec4899",
+      "description": "Keeping mental track of who owes whom, who did what, treating the relationship like a transaction.",
+      "keywords": ["fairness", "tit-for-tat", "transaction", "resentment"],
+      "example": "'I did the dishes three times this week. You only did them once.'",
+      "remedy": "Focus on team success, not individual tallies."
+    },
+    {
+      "id": "anti-04",
+      "name": "Yes-Butting",
+      "subtitle": "Dismissal",
+      "color": "#f43f5e",
+      "description": "Appearing to agree or acknowledge, then immediately negating with 'but.' Makes the other person feel unheard.",
+      "keywords": ["dismissal", "negation", "invalidation", "but"],
+      "example": "'Yes, I understand, but...' 'That's fair, but you have to understand...'",
+      "remedy": "Replace 'but' with 'and.' Validate before adding your perspective."
+    },
+    {
+      "id": "anti-05",
+      "name": "Triangulating",
+      "subtitle": "Bringing Others In",
+      "color": "#a855f7",
+      "description": "Bringing third parties into the conflict - 'My mom agrees with me.' 'Everyone thinks you're wrong.' Seeking allies instead of resolution.",
+      "keywords": ["allies", "third-party", "ganging-up", "validation"],
+      "example": "'Even your sister thinks you're being unreasonable.'",
+      "remedy": "Keep it between the two of you. Seek to understand, not to win."
+    },
+    {
+      "id": "anti-06",
+      "name": "Globalizing",
+      "subtitle": "Always & Never",
+      "color": "#ef4444",
+      "description": "Using absolute language that exaggerates the frequency or permanence of behavior. Makes problems seem unsolvable.",
+      "keywords": ["always", "never", "absolute", "exaggeration"],
+      "example": "'You ALWAYS do this.' 'You NEVER listen to me.'",
+      "remedy": "Be specific. 'This time...' 'When this happened...'"
+    },
+    {
+      "id": "anti-07",
+      "name": "Passive Aggression",
+      "subtitle": "Indirect Hostility",
+      "color": "#f97316",
+      "description": "Expressing anger indirectly through subtle digs, deliberate inefficiency, or feigned innocence. Denying hostility while conveying it.",
+      "keywords": ["indirect", "subtle", "sarcasm", "denial"],
+      "example": "'Fine, whatever you want.' *sighs loudly* 'I didn't say anything!'",
+      "remedy": "Name your feelings directly. 'I'm frustrated because...'"
+    },
+    {
+      "id": "anti-08",
+      "name": "Flooding",
+      "subtitle": "Overwhelming",
+      "color": "#0ea5e9",
+      "description": "Overwhelming your partner with words, emotion, or intensity. Not giving space to process or respond. Continuing when they're shut down.",
+      "keywords": ["overwhelm", "intensity", "relentless", "pressure"],
+      "example": "Following them from room to room. Demanding immediate resolution.",
+      "remedy": "Notice when your partner is overwhelmed. Offer a break."
+    },
+    {
+      "id": "anti-09",
+      "name": "Minimizing",
+      "subtitle": "Making Small",
+      "color": "#14b8a6",
+      "description": "Dismissing or downplaying your partner's feelings or concerns. 'You're overreacting.' 'It's not a big deal.'",
+      "keywords": ["dismissing", "downplaying", "invalidation", "overreacting"],
+      "example": "'You're being too sensitive.' 'Why are you making such a big deal?'",
+      "remedy": "Their feelings are real even if you'd feel differently. Validate first."
+    },
+    {
+      "id": "anti-10",
+      "name": "Catastrophizing",
+      "subtitle": "Worst Case",
+      "color": "#84cc16",
+      "description": "Jumping to the worst possible interpretation or outcome. 'This means you don't love me.' 'We're going to end up divorced.'",
+      "keywords": ["worst-case", "doom", "jumping", "extreme"],
+      "example": "'If you forget this, you'll forget everything important.'",
+      "remedy": "Check the story you're telling yourself. Ask: 'Is this the only interpretation?'"
+    },
+    {
+      "id": "anti-11",
+      "name": "Interrupting",
+      "subtitle": "Not Letting Finish",
+      "color": "#f59e0b",
+      "description": "Cutting off your partner before they've finished speaking. Formulating your response instead of listening.",
+      "keywords": ["interrupting", "cutting-off", "not-listening", "impatience"],
+      "example": "Jumping in mid-sentence. Finishing their sentences incorrectly.",
+      "remedy": "Wait until they're completely done. Then pause before responding."
+    },
+    {
+      "id": "anti-12",
+      "name": "Threatening",
+      "subtitle": "Ultimatums",
+      "color": "#991b1b",
+      "description": "Using threats of leaving, divorce, or other consequences to win arguments. Creates fear rather than understanding.",
+      "keywords": ["ultimatums", "threats", "leaving", "fear"],
+      "example": "'If you do that, I'm leaving.' 'Maybe we should just get divorced.'",
+      "remedy": "Take divorce off the table during arguments. It's not a weapon."
+    }
+  ],
+
+  "positive_patterns": [
+    {
+      "id": "pattern-01",
+      "name": "Gentle Start-Up",
+      "subtitle": "Soft Opening",
+      "color": "#22c55e",
+      "description": "Beginning a difficult conversation softly. Using 'I' statements, describing your feelings and needs without blame.",
+      "keywords": ["soft", "I-statement", "feelings", "needs", "gentle"],
+      "format": "I feel [emotion] about [specific situation]. I need [request].",
+      "example": "'I feel worried when bills pile up. I need us to look at the budget together.'",
+      "insight": "How you start determines how you finish. A soft start is a gift to both of you."
+    },
+    {
+      "id": "pattern-02",
+      "name": "Build Appreciation",
+      "subtitle": "Culture of Fondness",
+      "color": "#10b981",
+      "description": "Actively building a culture of appreciation. Expressing gratitude, noticing what's working, verbalizing fondness and admiration.",
+      "keywords": ["gratitude", "appreciation", "fondness", "admiration", "positive"],
+      "format": "I noticed [specific thing]. Thank you for [impact on me].",
+      "examples": [
+        "'I noticed you handled that call patiently. Thank you.'",
+        "'I admire how you stayed calm with the kids today.'"
+      ],
+      "practice": "Daily: Share three specific things you appreciate about your partner.",
+      "insight": "What you focus on grows. Look for what's going right."
+    },
+    {
+      "id": "pattern-03",
+      "name": "Take Responsibility",
+      "subtitle": "Own Your Part",
+      "color": "#06b6d4",
+      "description": "Acknowledging your role in the problem, even if small. Accepting influence from your partner. Saying 'you're right' when they are.",
+      "keywords": ["responsibility", "accountability", "owning", "humility"],
+      "format": "You're right that I [specific behavior]. I can see how that [impact on you].",
+      "example": "'You're right, I did forget to call. I can see how that made you feel unimportant.'",
+      "insight": "Taking responsibility isn't weakness—it's courage. And it invites your partner to do the same."
+    },
+    {
+      "id": "pattern-04",
+      "name": "Self-Soothe",
+      "subtitle": "Take a Break",
+      "color": "#0284c7",
+      "description": "Recognizing when you're flooded (heart rate over 100 BPM) and taking a break to calm down. Returning to the conversation when regulated.",
+      "keywords": ["break", "calm", "regulate", "flooding", "pause"],
+      "practice": "Take at least 20 minutes. Do something calming. Then return.",
+      "example": "'I'm getting flooded. I need 20 minutes to calm down, then let's continue.'",
+      "contrasts_with": "horseman-04"
+    },
+    {
+      "id": "pattern-05",
+      "name": "Repair Attempt",
+      "subtitle": "De-escalation Signal",
+      "color": "#8b5cf6",
+      "description": "Any statement or action that prevents negativity from escalating. A bid to reconnect mid-conflict. Can be words, humor, or touch.",
+      "keywords": ["de-escalation", "reconnection", "signal", "repair"],
+      "examples": [
+        "'Can we start over?'",
+        "'I'm sorry, that came out wrong.'",
+        "'I love you, even when we fight.'",
+        "Reaching for their hand"
+      ],
+      "quote": "The success or failure of repair attempts is one of the primary factors in whether marriages succeed or fail.",
+      "quote_source": "John Gottman"
+    },
+    {
+      "id": "pattern-06",
+      "name": "Active Listening",
+      "subtitle": "Hear to Understand",
+      "color": "#3b82f6",
+      "description": "Listening to understand rather than to respond. Reflecting back what you heard. Asking clarifying questions.",
+      "keywords": ["listening", "understanding", "mirroring", "reflecting"],
+      "format": "What I hear you saying is... Did I get that right?",
+      "example": "'So you're feeling overwhelmed because... Is that right?'",
+      "practice": "Mirror back before responding. Don't prepare your rebuttal while they speak."
+    },
+    {
+      "id": "pattern-07",
+      "name": "Validate Feelings",
+      "subtitle": "Make Sense",
+      "color": "#6366f1",
+      "description": "Acknowledging that your partner's feelings make sense from their perspective, even if you see it differently.",
+      "keywords": ["validation", "acknowledgment", "empathy", "understanding"],
+      "format": "It makes sense that you feel [emotion] because [their perspective].",
+      "example": "'It makes sense you're frustrated. You've been asking me about this for weeks.'",
+      "note": "Validation doesn't mean agreement. It means their feelings are understandable."
+    },
+    {
+      "id": "pattern-08",
+      "name": "Express Curiosity",
+      "subtitle": "Get Curious",
+      "color": "#a855f7",
+      "description": "Approaching your partner with genuine curiosity rather than judgment. Asking questions to understand their inner world.",
+      "keywords": ["curiosity", "questions", "understanding", "interest"],
+      "format": "Replace 'Why did you...' with 'Help me understand...'",
+      "questions": [
+        "Help me understand...",
+        "What was that like for you?",
+        "What do you need right now?"
+      ],
+      "practice": "When you notice judgment arising, pause and ask a genuine question instead."
+    },
+    {
+      "id": "pattern-09",
+      "name": "Show Vulnerability",
+      "subtitle": "Soften",
+      "color": "#ec4899",
+      "description": "Sharing the softer feelings underneath the anger. Revealing fear, hurt, or loneliness instead of attacking.",
+      "keywords": ["vulnerability", "softness", "underneath", "fear", "hurt"],
+      "format": "Underneath my anger, I'm actually feeling [scared/hurt/lonely]...",
+      "examples": [
+        "'When you came home late, I felt scared.'",
+        "'When you dismissed my idea, I felt small.'"
+      ],
+      "insight": "Anger is a secondary emotion. Underneath it lies hurt, fear, or sadness.",
+      "contrasts_with": "armor"
+    },
+    {
+      "id": "pattern-10",
+      "name": "Accept Influence",
+      "subtitle": "Be Open",
+      "color": "#f472b6",
+      "description": "Being willing to be influenced by your partner. Treating their opinions and preferences as valid.",
+      "keywords": ["influence", "openness", "respect", "consideration"],
+      "format": "Ask: 'What do you think?' and actually consider the answer.",
+      "examples": [
+        "'That's a good point. I hadn't thought of it that way.'",
+        "'You're right—let's try your approach.'"
+      ],
+      "insight": "Partners who accept influence from each other are more stable and happier."
+    },
+    {
+      "id": "pattern-11",
+      "name": "Call a Time-Out",
+      "subtitle": "Agreed Pause",
+      "color": "#14b8a6",
+      "description": "Having an agreed-upon signal to pause heated discussions. Both partners honor the time-out and commit to returning.",
+      "keywords": ["pause", "break", "signal", "agreement"],
+      "protocol": [
+        "Use the agreed signal (word or gesture)",
+        "Take at least 20 minutes apart",
+        "Do something calming (not ruminating)",
+        "Return at the agreed time",
+        "Resume with a gentle start-up"
+      ]
+    },
+    {
+      "id": "pattern-12",
+      "name": "Dreams Within Conflict",
+      "subtitle": "Deeper Meaning",
+      "color": "#f59e0b",
+      "description": "Exploring the deeper dreams, values, or life experiences that make this issue so important to your partner.",
+      "keywords": ["dreams", "values", "meaning", "history"],
+      "format": "Your only job is to listen and understand. Don't problem-solve yet.",
+      "questions": [
+        "What does this mean to you?",
+        "Is there a story from your past?",
+        "What are you hoping for underneath?"
+      ],
+      "practice": "Take turns. Speaker shares for 10 min. Listener only asks questions—no defending or fixing."
+    }
+  ],
+
+  "fundamental_needs": [
+    {
+      "id": "need-01",
+      "name": "Autonomy",
+      "subtitle": "Freedom to Choose",
+      "color": "#3b82f6",
+      "description": "The need to feel free to make your own choices and decisions. To act in accordance with your own values and interests.",
+      "keywords": ["freedom", "choice", "independence", "self-direction"],
+      "when_threatened": "You may feel controlled, trapped, or like you're losing yourself.",
+      "in_conflict": "When autonomy feels threatened, you might withdraw, rebel, or feel resentment.",
+      "what_helps": "Ask: 'What choices feel most important to you here?'",
+      "source": "Desmet & Fokkinga, 2020"
+    },
+    {
+      "id": "need-02",
+      "name": "Beauty",
+      "subtitle": "Aesthetic Experience",
+      "color": "#ec4899",
+      "description": "The need to experience and appreciate beauty, elegance, and aesthetic pleasure in your environment and life.",
+      "keywords": ["aesthetics", "elegance", "appreciation", "harmony"],
+      "when_threatened": "You may feel surrounded by ugliness, chaos, or lack of care.",
+      "in_conflict": "Disagreements about home environment, spending on aesthetics, or differing tastes.",
+      "what_helps": "Ask: 'What would make our space feel more beautiful to you?'"
+    },
+    {
+      "id": "need-03",
+      "name": "Comfort",
+      "subtitle": "Ease & Rest",
+      "color": "#8b5cf6",
+      "description": "The need to feel at ease, relaxed, and free from stress or pain. Physical and emotional comfort.",
+      "keywords": ["ease", "relaxation", "rest", "peace"],
+      "when_threatened": "You may feel stressed, overwhelmed, or unable to relax.",
+      "in_conflict": "Arguments about pace of life, responsibilities, or need for downtime.",
+      "what_helps": "Ask: 'What would help you feel more at ease right now?'"
+    },
+    {
+      "id": "need-04",
+      "name": "Competence",
+      "subtitle": "Feeling Capable",
+      "color": "#f59e0b",
+      "description": "The need to feel effective and capable in activities that matter to you. Mastery and skill.",
+      "keywords": ["capability", "mastery", "skill", "effectiveness"],
+      "when_threatened": "You may feel inadequate, like a failure, or constantly criticized.",
+      "in_conflict": "Criticism can feel like an attack on competence. Unsolicited advice may feel like 'you can't do it.'",
+      "what_helps": "Ask: 'What are you trying to accomplish? How can I support that?'"
+    },
+    {
+      "id": "need-05",
+      "name": "Community",
+      "subtitle": "Belonging to Groups",
+      "color": "#06b6d4",
+      "description": "The need to feel part of larger groups - family, friends, neighborhood, culture, shared identity.",
+      "keywords": ["belonging", "groups", "shared-identity", "tribe"],
+      "when_threatened": "You may feel isolated, like an outsider, or disconnected from your people.",
+      "in_conflict": "Disagreements about time with friends/family, moving away from community, or different social needs.",
+      "what_helps": "Ask: 'What communities are most important to you?'"
+    },
+    {
+      "id": "need-06",
+      "name": "Fitness",
+      "subtitle": "Health & Vitality",
+      "color": "#22c55e",
+      "description": "The need to feel healthy, energetic, and physically vital. Taking care of your body.",
+      "keywords": ["health", "energy", "vitality", "body"],
+      "when_threatened": "You may feel sluggish, unwell, or worried about health.",
+      "in_conflict": "Arguments about lifestyle, exercise, diet, or health habits.",
+      "what_helps": "Ask: 'How does your body feel? What does it need?'"
+    },
+    {
+      "id": "need-07",
+      "name": "Impact",
+      "subtitle": "Making a Difference",
+      "color": "#ef4444",
+      "description": "The need to feel you can influence your environment and make a meaningful difference in the world.",
+      "keywords": ["influence", "contribution", "making-difference", "agency"],
+      "when_threatened": "You may feel powerless, insignificant, or like nothing you do matters.",
+      "what_helps": "Ask: 'Where do you want to have more influence? What matters most to you here?'"
+    },
+    {
+      "id": "need-08",
+      "name": "Morality",
+      "subtitle": "Living Ethically",
+      "color": "#6366f1",
+      "description": "The need to feel you're living according to your moral and ethical values. Integrity.",
+      "keywords": ["ethics", "values", "integrity", "conscience"],
+      "when_threatened": "You may feel guilty, compromised, or in conflict with your values.",
+      "in_conflict": "Disagreements about right and wrong, parenting values, or moral priorities.",
+      "what_helps": "Ask: 'What value feels most important here?'"
+    },
+    {
+      "id": "need-09",
+      "name": "Purpose",
+      "subtitle": "Meaning in Life",
+      "color": "#f97316",
+      "description": "The need to feel your life has meaning, direction, and significance beyond day-to-day existence.",
+      "keywords": ["meaning", "direction", "significance", "calling"],
+      "when_threatened": "You may feel life is pointless, empty, or 'just going through the motions.'",
+      "in_conflict": "Feeling like relationship or life is 'off track,' different life goals, or existential uncertainty.",
+      "what_helps": "Ask: 'What gives your life meaning? Where do you want to be heading?'"
+    },
+    {
+      "id": "need-10",
+      "name": "Recognition",
+      "subtitle": "Being Valued",
+      "color": "#a855f7",
+      "description": "The need to feel appreciated, valued, and acknowledged for who you are and what you contribute.",
+      "keywords": ["appreciation", "value", "acknowledgment", "seen"],
+      "when_threatened": "You may feel invisible, taken for granted, or like your efforts don't matter.",
+      "in_conflict": "Feeling unappreciated, unseen, or that partner doesn't notice your contributions.",
+      "what_helps": "Ask: 'What do you most want me to see and appreciate about you?'"
+    },
+    {
+      "id": "need-11",
+      "name": "Relatedness",
+      "subtitle": "Close Connection",
+      "color": "#e11d48",
+      "description": "The need for close, caring relationships with others. Deep connection and intimacy.",
+      "keywords": ["connection", "intimacy", "closeness", "love"],
+      "when_threatened": "You may feel lonely, disconnected, or unloved even when with others.",
+      "in_conflict": "Feeling emotionally distant, like roommates rather than partners, or reaching and not connecting.",
+      "what_helps": "Ask: 'What would help you feel more connected to me right now?'"
+    },
+    {
+      "id": "need-12",
+      "name": "Security",
+      "subtitle": "Safety & Stability",
+      "color": "#374151",
+      "description": "The need to feel safe, stable, and secure. Predictability and protection from harm.",
+      "keywords": ["safety", "stability", "predictability", "protection"],
+      "when_threatened": "You may feel anxious, uncertain, or like the ground is shifting beneath you.",
+      "in_conflict": "Threats (even unintended) to the relationship, financial instability, or unpredictability.",
+      "what_helps": "Ask: 'What would help you feel more secure right now?'"
+    },
+    {
+      "id": "need-13",
+      "name": "Stimulation",
+      "subtitle": "Novelty & Challenge",
+      "color": "#10b981",
+      "description": "The need for novelty, challenge, variety, and new experiences. Avoiding boredom and stagnation.",
+      "keywords": ["novelty", "challenge", "variety", "excitement"],
+      "when_threatened": "You may feel bored, stagnant, or like life has become too routine.",
+      "in_conflict": "One partner needs more adventure/change while the other needs more stability/routine.",
+      "what_helps": "Ask: 'What would make life feel more alive and interesting?'"
+    }
+  ],
+
+  "spreads": [
+    {
+      "id": "spread-01",
+      "name": "The Counterfactual",
+      "cards": 4,
+      "players": 2,
+      "description": "The core game. Explore a potential conflict safely before it happens.",
+      "layout": [
+        {"position": 1, "deck": "life_domains", "meaning": "The territory - what area of life might become contentious"},
+        {"position": 2, "deck": "antipatterns OR four_horsemen", "meaning": "The trap - what destructive pattern might you fall into"},
+        {"position": 3, "deck": "fundamental_needs", "meaning": "The stake - what deeper need might feel threatened"},
+        {"position": 4, "deck": "positive_patterns", "meaning": "The repair - what healthy pattern to practice"}
+      ],
+      "script": "Imagine we were in conflict about [DOMAIN]. If I fell into [ANTIPATTERN], it might be because my need for [NEED] felt threatened. Can you help me meet that need using [POSITIVE PATTERN]?"
+    },
+    {
+      "id": "spread-02",
+      "name": "After the Storm",
+      "cards": 3,
+      "players": 2,
+      "description": "Process a recent conflict. Understand what happened and repair.",
+      "layout": [
+        {"position": 1, "deck": "four_horsemen OR antipatterns", "meaning": "What pattern showed up in our conflict?"},
+        {"position": 2, "deck": "fundamental_needs", "meaning": "What need felt threatened underneath?"},
+        {"position": 3, "deck": "positive_patterns", "meaning": "What could we try differently next time?"}
+      ],
+      "script": "In our recent conflict, I think I fell into [PATTERN]. Underneath, I was worried about my need for [NEED]. Next time, I want to try [POSITIVE PATTERN]."
+    },
+    {
+      "id": "spread-03",
+      "name": "Know Me",
+      "cards": 2,
+      "players": 2,
+      "description": "Deepen understanding of each other's inner world. Both partners draw.",
+      "layout": [
+        {"position": 1, "deck": "fundamental_needs", "meaning": "A need that's particularly important to me"},
+        {"position": 2, "deck": "life_domains", "meaning": "Where this need shows up most in our life"}
+      ],
+      "script": "My need for [NEED] is really important to me. It shows up most in how we handle [DOMAIN]. Here's what you should know about that..."
+    },
+    {
+      "id": "spread-04",
+      "name": "The Horseman Check",
+      "cards": 1,
+      "players": 2,
+      "description": "Quick daily check. Draw one Four Horseman card and discuss.",
+      "layout": [
+        {"position": 1, "deck": "four_horsemen", "meaning": "Did this pattern show up between us recently?"}
+      ],
+      "script": "Think about the past day or week. Did either of us fall into [HORSEMAN]? What was happening? What need was under it? What's one thing we can do differently?"
+    }
+  ],
+
+  "mode_cards": [
+    {
+      "id": "mode-01",
+      "name": "Practice",
+      "subtitle": "Role Play Together",
+      "color": "#22c55e",
+      "category": "mode",
+      "description": "Use your drawn cards to practice a conversation. It's okay to stumble.",
+      "instructions": [
+        "Draw: 1 Territory + 1 Core Need + 1 Try This card",
+        "Build a scenario: 'We're in conflict about [Territory] because my need for [Core Need] feels threatened...'",
+        "One partner role-plays using the Try This pattern",
+        "Partner responds—try to stay in the pattern",
+        "Switch roles, then debrief: What felt different?"
+      ],
+      "insight": "Practicing when calm builds muscle memory for real moments."
+    },
+    {
+      "id": "mode-02",
+      "name": "Explore",
+      "subtitle": "Go Deeper",
+      "color": "#6366f1",
+      "category": "mode",
+      "description": "Understand the dreams beneath the conflict. Just listen—don't fix.",
+      "instructions": [
+        "Draw: 1 Territory + 1 Core Need card",
+        "Speaker shares for 10 min about this area",
+        "Listener only asks: 'What does this mean to you?' 'Is there a story from your past?'",
+        "No defending, no problem-solving yet",
+        "Switch roles when ready"
+      ],
+      "insight": "Most gridlocked conflicts have unspoken dreams underneath."
+    },
+    {
+      "id": "mode-03",
+      "name": "Plan",
+      "subtitle": "Make Agreement",
+      "color": "#f59e0b",
+      "category": "mode",
+      "description": "Create a specific plan. Small commitments work better than big promises.",
+      "instructions": [
+        "Review which Danger Zone or Watch Out patterns you fall into",
+        "Choose one Try This pattern to practice this week",
+        "Agree on a pause signal for when things get heated",
+        "Set a check-in date to revisit",
+        "Write it down together"
+      ],
+      "prompts": [
+        "'When I notice [pattern], I'll try [new behavior]...'"
+      ]
+    },
+    {
+      "id": "mode-04",
+      "name": "Appreciate",
+      "subtitle": "End with Warmth",
+      "color": "#ec4899",
+      "category": "mode",
+      "description": "Close every session here. Appreciation protects against contempt.",
+      "instructions": [
+        "Name something specific you appreciate about your partner",
+        "Acknowledge the courage this conversation took",
+        "Share one thing your partner does well in this area",
+        "Express hope: 'I'm glad we can talk about this'"
+      ],
+      "insight": "What you focus on grows. End by noticing what's working."
+    }
+  ]
+}

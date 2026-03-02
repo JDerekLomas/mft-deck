@@ -1,0 +1,26 @@
+{
+  "name": "mft-deck",
+  "version": "1.0.0",
+  "description": "The Counterfactual Deck - A two-player card game for couples and families based on marriage and family therapy approaches",
+  "type": "module",
+  "scripts": {
+    "generate": "node src/generate-images.js",
+    "render": "node src/render-cards.js",
+    "render:print": "node src/render-print-cards.js",
+    "dev": "npx serve ."
+  },
+  "keywords": [
+    "card-deck",
+    "couples-therapy",
+    "marriage-family-therapy",
+    "gottman",
+    "communication",
+    "relationships"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "puppeteer": "^24.33.0",
+    "replicate": "^1.4.0"
+  }
+}

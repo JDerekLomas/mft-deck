@@ -1,0 +1,260 @@
+{
+  "timestamp": "2026-01-06T14:35:46.313Z",
+  "results": [
+    {
+      "cardId": "domain-04",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/domain-04.png"
+    },
+    {
+      "cardId": "domain-05",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/domain-05.png"
+    },
+    {
+      "cardId": "domain-06",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/domain-06.png"
+    },
+    {
+      "cardId": "domain-07",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/domain-07.png"
+    },
+    {
+      "cardId": "domain-08",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/domain-08.png"
+    },
+    {
+      "cardId": "domain-09",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/domain-09.png"
+    },
+    {
+      "cardId": "domain-10",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/domain-10.png"
+    },
+    {
+      "cardId": "horseman-02",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/horseman-02.png"
+    },
+    {
+      "cardId": "horseman-03",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/horseman-03.png"
+    },
+    {
+      "cardId": "horseman-04",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/horseman-04.png"
+    },
+    {
+      "cardId": "anti-01",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/anti-01.png"
+    },
+    {
+      "cardId": "anti-02",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/anti-02.png"
+    },
+    {
+      "cardId": "anti-03",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/anti-03.png"
+    },
+    {
+      "cardId": "anti-04",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/anti-04.png"
+    },
+    {
+      "cardId": "anti-05",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/anti-05.png"
+    },
+    {
+      "cardId": "anti-06",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/anti-06.png"
+    },
+    {
+      "cardId": "anti-07",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/anti-07.png"
+    },
+    {
+      "cardId": "anti-08",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/anti-08.png"
+    },
+    {
+      "cardId": "anti-09",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/anti-09.png"
+    },
+    {
+      "cardId": "anti-10",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/anti-10.png"
+    },
+    {
+      "cardId": "anti-11",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/anti-11.png"
+    },
+    {
+      "cardId": "anti-12",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/anti-12.png"
+    },
+    {
+      "cardId": "pattern-01",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/pattern-01.png"
+    },
+    {
+      "cardId": "pattern-02",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/pattern-02.png"
+    },
+    {
+      "cardId": "pattern-03",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/pattern-03.png"
+    },
+    {
+      "cardId": "pattern-04",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/pattern-04.png"
+    },
+    {
+      "cardId": "pattern-05",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/pattern-05.png"
+    },
+    {
+      "cardId": "pattern-06",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/pattern-06.png"
+    },
+    {
+      "cardId": "pattern-07",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/pattern-07.png"
+    },
+    {
+      "cardId": "pattern-08",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/pattern-08.png"
+    },
+    {
+      "cardId": "pattern-09",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/pattern-09.png"
+    },
+    {
+      "cardId": "pattern-10",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/pattern-10.png"
+    },
+    {
+      "cardId": "pattern-11",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/pattern-11.png"
+    },
+    {
+      "cardId": "pattern-12",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/pattern-12.png"
+    },
+    {
+      "cardId": "need-01",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/need-01.png"
+    },
+    {
+      "cardId": "need-02",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/need-02.png"
+    },
+    {
+      "cardId": "need-03",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/need-03.png"
+    },
+    {
+      "cardId": "need-04",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/need-04.png"
+    },
+    {
+      "cardId": "need-05",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/need-05.png"
+    },
+    {
+      "cardId": "need-06",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/need-06.png"
+    },
+    {
+      "cardId": "need-07",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/need-07.png"
+    },
+    {
+      "cardId": "need-08",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/need-08.png"
+    },
+    {
+      "cardId": "need-09",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/need-09.png"
+    },
+    {
+      "cardId": "need-10",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/need-10.png"
+    },
+    {
+      "cardId": "need-11",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/need-11.png"
+    },
+    {
+      "cardId": "need-12",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/need-12.png"
+    },
+    {
+      "cardId": "need-13",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/need-13.png"
+    },
+    {
+      "cardId": "mode-01",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/mode-01.png"
+    },
+    {
+      "cardId": "mode-02",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/mode-02.png"
+    },
+    {
+      "cardId": "mode-03",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/mode-03.png"
+    },
+    {
+      "cardId": "mode-04",
+      "status": "success",
+      "path": "/Users/dereklomas/CardDecks/mft-deck/assets/artwork/mode-04.png"
+    }
+  ]
+}

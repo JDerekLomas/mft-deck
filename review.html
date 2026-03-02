@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reframing Relationships - Card Review</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Source Sans Pro', sans-serif;
+      background: #0f0f15;
+      color: #eee;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    h1 {
+      color: #86efac;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+
+    .progress {
+      background: #1a1a25;
+      border-radius: 10px;
+      height: 6px;
+      margin: 15px 0;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      background: linear-gradient(90deg, #86efac, #4ade80);
+      height: 100%;
+      transition: width 0.3s;
+    }
+
+    .progress-text {
+      color: #888;
+      font-size: 0.85rem;
+    }
+
+    .review-area {
+      display: flex;
+      gap: 50px;
+      margin-bottom: 30px;
+      align-items: flex-start;
+    }
+
+    .card-wrapper {
+      flex: 0 0 auto;
+    }
+
+    .card-image {
+      width: 320px;
+      border-radius: 14px;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.6);
+    }
+
+    .card-name {
+      margin-top: 15px;
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: #fff;
+    }
+
+    .card-id {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #666;
+      margin-top: 5px;
+    }
+
+    .card-category {
+      text-align: center;
+      font-size: 0.7rem;
+      color: #86efac;
+      margin-top: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .rating-panel {
+      flex: 1;
+      max-width: 580px;
+    }
+
+    .rating-section {
+      background: rgba(255,255,255,0.03);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 15px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .rating-section h3 {
+      margin-bottom: 15px;
+      color: #86efac;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .rating-buttons {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .rating-btn {
+      flex: 1;
+      padding: 14px;
+      border: 2px solid #333;
+      background: transparent;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .rating-btn:hover {
+      border-color: #555;
+      background: rgba(255,255,255,0.03);
+    }
+
+    .rating-btn.selected {
+      border-color: #86efac;
+      background: rgba(134, 239, 172, 0.08);
+    }
+
+    .rating-btn .emoji { font-size: 1.8rem; }
+    .rating-btn .label { color: #777; font-size: 0.75rem; }
+    .rating-btn.selected .label { color: #86efac; }
+
+    .rating-btn.thumbs-up.selected { border-color: #4ade80; background: rgba(74, 222, 128, 0.08); }
+    .rating-btn.thumbs-up.selected .label { color: #4ade80; }
+    .rating-btn.meh.selected { border-color: #fbbf24; background: rgba(251, 191, 36, 0.08); }
+    .rating-btn.meh.selected .label { color: #fbbf24; }
+    .rating-btn.thumbs-down.selected { border-color: #f87171; background: rgba(248, 113, 113, 0.08); }
+    .rating-btn.thumbs-down.selected .label { color: #f87171; }
+
+    .issue-checkboxes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+
+    .issue-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border: 1px solid #333;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      color: #888;
+      transition: all 0.2s;
+    }
+
+    .issue-checkbox:hover {
+      border-color: #555;
+    }
+
+    .issue-checkbox.checked {
+      border-color: #f87171;
+      color: #f87171;
+      background: rgba(248, 113, 113, 0.1);
+    }
+
+    .issue-checkbox input {
+      display: none;
+    }
+
+    .prompt-section {
+      background: rgba(0,0,0,0.25);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .prompt-section label {
+      display: block;
+      margin-bottom: 6px;
+      color: #777;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #333;
+      background: #1a1a1a;
+      color: #eee;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #86efac;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: space-between;
+    }
+
+    .nav-btn {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Playfair Display', serif;
+      font-weight: 500;
+    }
+
+    .nav-btn.prev { background: #2a2a2a; color: #ccc; }
+    .nav-btn.prev:hover { background: #333; }
+    .nav-btn.next {
+      background: linear-gradient(135deg, #86efac, #4ade80);
+      color: #0f0f15;
+      font-weight: 600;
+    }
+    .nav-btn.next:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(74, 222, 128, 0.25);
+    }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .filter-buttons {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .filter-btn {
+      padding: 6px 14px;
+      border: 1px solid #333;
+      background: transparent;
+      color: #777;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.75rem;
+    }
+
+    .filter-btn.active {
+      border-color: #86efac;
+      color: #86efac;
+    }
+
+    .category-filters {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .category-btn {
+      padding: 5px 12px;
+      border: 1px solid #333;
+      background: transparent;
+      border-radius: 15px;
+      cursor: pointer;
+      font-size: 0.7rem;
+      transition: all 0.2s;
+    }
+
+    .category-btn.active { font-weight: bold; }
+    .category-btn[data-cat="life_domains"] { color: #93c5fd; }
+    .category-btn[data-cat="life_domains"].active { border-color: #93c5fd; background: rgba(147, 197, 253, 0.1); }
+    .category-btn[data-cat="four_horsemen"] { color: #fca5a5; }
+    .category-btn[data-cat="four_horsemen"].active { border-color: #fca5a5; background: rgba(252, 165, 165, 0.1); }
+    .category-btn[data-cat="antipatterns"] { color: #fdba74; }
+    .category-btn[data-cat="antipatterns"].active { border-color: #fdba74; background: rgba(253, 186, 116, 0.1); }
+    .category-btn[data-cat="positive_patterns"] { color: #86efac; }
+    .category-btn[data-cat="positive_patterns"].active { border-color: #86efac; background: rgba(134, 239, 172, 0.1); }
+    .category-btn[data-cat="fundamental_needs"] { color: #d8b4fe; }
+    .category-btn[data-cat="fundamental_needs"].active { border-color: #d8b4fe; background: rgba(216, 180, 254, 0.1); }
+    .category-btn[data-cat="mode_cards"] { color: #fde047; }
+    .category-btn[data-cat="mode_cards"].active { border-color: #fde047; background: rgba(253, 224, 71, 0.1); }
+
+    .summary-section {
+      margin-top: 30px;
+      padding: 22px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .summary-section h2 {
+      color: #86efac;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+
+    .summary-stats {
+      display: flex;
+      gap: 25px;
+      margin-bottom: 15px;
+    }
+
+    .stat { text-align: center; }
+    .stat-number { font-size: 1.6rem; font-weight: bold; }
+    .stat-label { color: #777; font-size: 0.8rem; }
+    .stat.good .stat-number { color: #4ade80; }
+    .stat.meh .stat-number { color: #fbbf24; }
+    .stat.bad .stat-number { color: #f87171; }
+
+    .export-btn {
+      padding: 11px 22px;
+      background: #86efac;
+      color: #0f0f15;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .keyboard-hint {
+      text-align: center;
+      color: #555;
+      font-size: 0.7rem;
+      margin-top: 15px;
+    }
+
+    .keyboard-hint kbd {
+      background: #2a2a2a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin: 0 2px;
+    }
+
+    @media (max-width: 900px) {
+      .review-area {
+        flex-direction: column;
+        align-items: center;
+      }
+      .card-image {
+        width: 280px;
+      }
+      .rating-panel {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Reframing Relationships - Card Review</h1>
+      <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="progress-text" id="progressText">Card 1 of 56</div>
+
+      <div class="category-filters">
+        <button class="category-btn active" data-cat="all">All</button>
+        <button class="category-btn" data-cat="life_domains">Territory</button>
+        <button class="category-btn" data-cat="four_horsemen">Danger Zone</button>
+        <button class="category-btn" data-cat="antipatterns">Watch Out</button>
+        <button class="category-btn" data-cat="positive_patterns">Try This</button>
+        <button class="category-btn" data-cat="fundamental_needs">Core Need</button>
+        <button class="category-btn" data-cat="mode_cards">Ways to Play</button>
+      </div>
+
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="unreviewed">Unreviewed</button>
+        <button class="filter-btn" data-filter="up">Approved</button>
+        <button class="filter-btn" data-filter="meh">Needs Work</button>
+        <button class="filter-btn" data-filter="down">Rejected</button>
+      </div>
+    </header>
+
+    <div class="review-area">
+      <div class="card-wrapper">
+        <img class="card-image" id="cardImage" src="" alt="">
+        <div class="card-name" id="cardName"></div>
+        <div class="card-id" id="cardId"></div>
+        <div class="card-category" id="cardCategory"></div>
+      </div>
+
+      <div class="rating-panel">
+        <div class="rating-section">
+          <h3>Rate this card</h3>
+          <div class="rating-buttons">
+            <button class="rating-btn thumbs-up" data-rating="up">
+              <span class="emoji">👍</span>
+              <span class="label">Good to print</span>
+            </button>
+            <button class="rating-btn meh" data-rating="meh">
+              <span class="emoji">😐</span>
+              <span class="label">Needs tweaking</span>
+            </button>
+            <button class="rating-btn thumbs-down" data-rating="down">
+              <span class="emoji">👎</span>
+              <span class="label">Regenerate</span>
+            </button>
+          </div>
+
+          <div class="issue-checkboxes">
+            <label class="issue-checkbox">
+              <input type="checkbox" data-issue="hands">
+              <span>Bad hands</span>
+            </label>
+            <label class="issue-checkbox">
+              <input type="checkbox" data-issue="faces">
+              <span>Bad faces</span>
+            </label>
+            <label class="issue-checkbox">
+              <input type="checkbox" data-issue="text-overflow">
+              <span>Text overflow</span>
+            </label>
+            <label class="issue-checkbox">
+              <input type="checkbox" data-issue="art-mismatch">
+              <span>Art doesn't match</span>
+            </label>
+            <label class="issue-checkbox">
+              <input type="checkbox" data-issue="too-dark">
+              <span>Too dark</span>
+            </label>
+            <label class="issue-checkbox">
+              <input type="checkbox" data-issue="contrast">
+              <span>Bad contrast</span>
+            </label>
+          </div>
+
+          <div class="prompt-section">
+            <label>Notes:</label>
+            <textarea id="commentInput" placeholder="Specific feedback..."></textarea>
+          </div>
+        </div>
+
+        <div class="nav-buttons">
+          <button class="nav-btn prev" id="prevBtn">← Previous</button>
+          <button class="nav-btn next" id="nextBtn">Next →</button>
+        </div>
+
+        <div class="keyboard-hint">
+          <kbd>←</kbd> <kbd>→</kbd> navigate &nbsp; <kbd>1</kbd> approve &nbsp; <kbd>2</kbd> meh &nbsp; <kbd>3</kbd> reject
+        </div>
+      </div>
+    </div>
+
+    <div class="summary-section" id="summarySection" style="display: none;">
+      <h2>Review Summary</h2>
+      <div class="summary-stats">
+        <div class="stat good">
+          <div class="stat-number" id="goodCount">0</div>
+          <div class="stat-label">Approved</div>
+        </div>
+        <div class="stat meh">
+          <div class="stat-number" id="mehCount">0</div>
+          <div class="stat-label">Needs Work</div>
+        </div>
+        <div class="stat bad">
+          <div class="stat-number" id="badCount">0</div>
+          <div class="stat-label">Rejected</div>
+        </div>
+      </div>
+      <button class="export-btn" id="exportBtn">Export JSON</button>
+    </div>
+  </div>
+
+  <script>
+    const cards = [
+      // Life Domains (10)
+      { id: "domain-01", name: "Money & Finances", category: "life_domains" },
+      { id: "domain-02", name: "Intimacy & Sex", category: "life_domains" },
+      { id: "domain-03", name: "Parenting & Children", category: "life_domains" },
+      { id: "domain-04", name: "Household Labor", category: "life_domains" },
+      { id: "domain-05", name: "Extended Family", category: "life_domains" },
+      { id: "domain-06", name: "Work & Career", category: "life_domains" },
+      { id: "domain-07", name: "Social Life", category: "life_domains" },
+      { id: "domain-08", name: "Health & Lifestyle", category: "life_domains" },
+      { id: "domain-09", name: "Religion & Values", category: "life_domains" },
+      { id: "domain-10", name: "Future Plans", category: "life_domains" },
+      // Four Horsemen (4)
+      { id: "horseman-01", name: "Criticism", category: "four_horsemen" },
+      { id: "horseman-02", name: "Contempt", category: "four_horsemen" },
+      { id: "horseman-03", name: "Defensiveness", category: "four_horsemen" },
+      { id: "horseman-04", name: "Stonewalling", category: "four_horsemen" },
+      // Antipatterns (12)
+      { id: "anti-01", name: "Kitchen-Sinking", category: "antipatterns" },
+      { id: "anti-02", name: "Mind-Reading", category: "antipatterns" },
+      { id: "anti-03", name: "Score-Keeping", category: "antipatterns" },
+      { id: "anti-04", name: "Silent Treatment", category: "antipatterns" },
+      { id: "anti-05", name: "Triangulating", category: "antipatterns" },
+      { id: "anti-06", name: "Gaslighting", category: "antipatterns" },
+      { id: "anti-07", name: "Invalidating", category: "antipatterns" },
+      { id: "anti-08", name: "Flooding", category: "antipatterns" },
+      { id: "anti-09", name: "Pursuing-Withdrawing", category: "antipatterns" },
+      { id: "anti-10", name: "Passive-Aggression", category: "antipatterns" },
+      { id: "anti-11", name: "Bringing Up History", category: "antipatterns" },
+      { id: "anti-12", name: "Threatening", category: "antipatterns" },
+      // Positive Patterns (12)
+      { id: "pattern-01", name: "Gentle Start-Up", category: "positive_patterns" },
+      { id: "pattern-02", name: "Build Appreciation", category: "positive_patterns" },
+      { id: "pattern-03", name: "Take Responsibility", category: "positive_patterns" },
+      { id: "pattern-04", name: "Self-Soothe", category: "positive_patterns" },
+      { id: "pattern-05", name: "Repair Attempt", category: "positive_patterns" },
+      { id: "pattern-06", name: "Compromise", category: "positive_patterns" },
+      { id: "pattern-07", name: "Validate Feelings", category: "positive_patterns" },
+      { id: "pattern-08", name: "Express Curiosity", category: "positive_patterns" },
+      { id: "pattern-09", name: "Show Vulnerability", category: "positive_patterns" },
+      { id: "pattern-10", name: "Accept Influence", category: "positive_patterns" },
+      { id: "pattern-11", name: "Call a Time-Out", category: "positive_patterns" },
+      { id: "pattern-12", name: "Dreams Within Conflict", category: "positive_patterns" },
+      // Fundamental Needs (13)
+      { id: "need-01", name: "Autonomy", category: "fundamental_needs" },
+      { id: "need-02", name: "Beauty", category: "fundamental_needs" },
+      { id: "need-03", name: "Comfort", category: "fundamental_needs" },
+      { id: "need-04", name: "Community", category: "fundamental_needs" },
+      { id: "need-05", name: "Competence", category: "fundamental_needs" },
+      { id: "need-06", name: "Fitness", category: "fundamental_needs" },
+      { id: "need-07", name: "Impact", category: "fundamental_needs" },
+      { id: "need-08", name: "Morality", category: "fundamental_needs" },
+      { id: "need-09", name: "Purpose", category: "fundamental_needs" },
+      { id: "need-10", name: "Recognition", category: "fundamental_needs" },
+      { id: "need-11", name: "Relatedness", category: "fundamental_needs" },
+      { id: "need-12", name: "Security", category: "fundamental_needs" },
+      { id: "need-13", name: "Stimulation", category: "fundamental_needs" },
+      // Mode Cards (4)
+      { id: "mode-01", name: "Practice", category: "mode_cards" },
+      { id: "mode-02", name: "Explore", category: "mode_cards" },
+      { id: "mode-03", name: "Plan", category: "mode_cards" },
+      { id: "mode-04", name: "Appreciate", category: "mode_cards" },
+      // Card backs
+      { id: "back-life-domains", name: "Territory Back", category: "back" },
+      { id: "back-four-horsemen", name: "Danger Zone Back", category: "back" },
+      { id: "back-antipatterns", name: "Watch Out Back", category: "back" },
+      { id: "back-positive-patterns", name: "Try This Back", category: "back" },
+      { id: "back-fundamental-needs", name: "Core Need Back", category: "back" },
+      { id: "back-mode-cards", name: "Engagement Back", category: "back" }
+    ];
+
+    const categoryNames = {
+      life_domains: "Territory",
+      four_horsemen: "Danger Zone",
+      antipatterns: "Watch Out",
+      positive_patterns: "Try This",
+      fundamental_needs: "Core Need",
+      mode_cards: "Ways to Play",
+      back: "Back"
+    };
+
+    let currentIndex = 0;
+    let currentFilter = 'all';
+    let currentCategory = 'all';
+    let filteredCards = [...cards];
+    let reviews = JSON.parse(localStorage.getItem('mftDeckReviews') || '{}');
+
+    const cardImage = document.getElementById('cardImage');
+    const cardName = document.getElementById('cardName');
+    const cardId = document.getElementById('cardId');
+    const cardCategory = document.getElementById('cardCategory');
+    const commentInput = document.getElementById('commentInput');
+    const progressBar = document.getElementById('progressBar');
+    const progressText = document.getElementById('progressText');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const summarySection = document.getElementById('summarySection');
+
+    function applyFilters() {
+      filteredCards = cards.filter(c => {
+        const catMatch = currentCategory === 'all' || c.category === currentCategory;
+        let ratingMatch = true;
+        if (currentFilter === 'unreviewed') ratingMatch = !reviews[c.id]?.rating;
+        else if (currentFilter !== 'all') ratingMatch = reviews[c.id]?.rating === currentFilter;
+        return catMatch && ratingMatch;
+      });
+      currentIndex = 0;
+      updateDisplay();
+      updateFilterCounts();
+    }
+
+    function updateFilterCounts() {
+      const relevantCards = currentCategory === 'all' ? cards : cards.filter(c => c.category === currentCategory);
+      const counts = {
+        all: relevantCards.length,
+        unreviewed: relevantCards.filter(c => !reviews[c.id]?.rating).length,
+        up: relevantCards.filter(c => reviews[c.id]?.rating === 'up').length,
+        meh: relevantCards.filter(c => reviews[c.id]?.rating === 'meh').length,
+        down: relevantCards.filter(c => reviews[c.id]?.rating === 'down').length
+      };
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const filter = btn.dataset.filter;
+        const label = filter === 'all' ? 'All' : filter === 'unreviewed' ? 'Unreviewed' : filter === 'up' ? 'Approved' : filter === 'meh' ? 'Needs Work' : 'Rejected';
+        btn.textContent = `${label} (${counts[filter]})`;
+      });
+    }
+
+    function updateDisplay() {
+      if (filteredCards.length === 0) {
+        cardImage.src = '';
+        cardName.textContent = 'No cards match filter';
+        cardId.textContent = '';
+        cardCategory.textContent = '';
+        return;
+      }
+
+      const card = filteredCards[currentIndex];
+      const review = reviews[card.id] || {};
+
+      cardImage.src = `assets/cards-print/${card.id}.png`;
+      cardImage.alt = card.name;
+      cardName.textContent = card.name;
+      cardId.textContent = card.id;
+      cardCategory.textContent = categoryNames[card.category] || card.category;
+      commentInput.value = review.comment || '';
+
+      document.querySelectorAll('.rating-btn').forEach(btn => {
+        btn.classList.toggle('selected', btn.dataset.rating === review.rating);
+      });
+
+      document.querySelectorAll('.issue-checkbox').forEach(label => {
+        const checkbox = label.querySelector('input');
+        const issue = checkbox.dataset.issue;
+        const isChecked = review.issues?.includes(issue);
+        checkbox.checked = isChecked;
+        label.classList.toggle('checked', isChecked);
+      });
+
+      const progress = ((currentIndex + 1) / filteredCards.length) * 100;
+      progressBar.style.width = `${progress}%`;
+      progressText.textContent = `Card ${currentIndex + 1} of ${filteredCards.length}`;
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.textContent = currentIndex === filteredCards.length - 1 ? 'Finish' : 'Next →';
+
+      updateSummary();
+    }
+
+    function saveReview(rating) {
+      const card = filteredCards[currentIndex];
+      if (!reviews[card.id]) reviews[card.id] = {};
+      reviews[card.id].rating = rating;
+      reviews[card.id].comment = commentInput.value;
+      reviews[card.id].timestamp = new Date().toISOString();
+
+      const issues = [];
+      document.querySelectorAll('.issue-checkbox input:checked').forEach(cb => {
+        issues.push(cb.dataset.issue);
+      });
+      reviews[card.id].issues = issues;
+
+      localStorage.setItem('mftDeckReviews', JSON.stringify(reviews));
+      updateDisplay();
+      updateFilterCounts();
+    }
+
+    function saveInputs() {
+      const card = filteredCards[currentIndex];
+      if (!reviews[card.id]) reviews[card.id] = {};
+      reviews[card.id].comment = commentInput.value;
+
+      const issues = [];
+      document.querySelectorAll('.issue-checkbox input:checked').forEach(cb => {
+        issues.push(cb.dataset.issue);
+      });
+      reviews[card.id].issues = issues;
+
+      localStorage.setItem('mftDeckReviews', JSON.stringify(reviews));
+    }
+
+    function updateSummary() {
+      const reviewedCount = Object.keys(reviews).filter(k => reviews[k].rating).length;
+      if (reviewedCount > 0) {
+        summarySection.style.display = 'block';
+        document.getElementById('goodCount').textContent = Object.values(reviews).filter(r => r.rating === 'up').length;
+        document.getElementById('mehCount').textContent = Object.values(reviews).filter(r => r.rating === 'meh').length;
+        document.getElementById('badCount').textContent = Object.values(reviews).filter(r => r.rating === 'down').length;
+      }
+    }
+
+    function exportReviews() {
+      const exportData = {
+        exported: new Date().toISOString(),
+        deck: 'Reframing Relationships',
+        summary: {
+          total: cards.length,
+          approved: Object.values(reviews).filter(r => r.rating === 'up').length,
+          needsWork: Object.values(reviews).filter(r => r.rating === 'meh').length,
+          rejected: Object.values(reviews).filter(r => r.rating === 'down').length
+        },
+        reviews: reviews
+      };
+      const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `mft-deck-review-${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+    }
+
+    // Event listeners
+    document.querySelectorAll('.rating-btn').forEach(btn => btn.addEventListener('click', () => saveReview(btn.dataset.rating)));
+
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => {
+      currentFilter = btn.dataset.filter;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+      applyFilters();
+    }));
+
+    document.querySelectorAll('.category-btn').forEach(btn => btn.addEventListener('click', () => {
+      currentCategory = btn.dataset.cat;
+      document.querySelectorAll('.category-btn').forEach(b => b.classList.toggle('active', b === btn));
+      applyFilters();
+    }));
+
+    document.querySelectorAll('.issue-checkbox').forEach(label => {
+      label.addEventListener('click', (e) => {
+        if (e.target.tagName !== 'INPUT') {
+          const checkbox = label.querySelector('input');
+          checkbox.checked = !checkbox.checked;
+        }
+        label.classList.toggle('checked', label.querySelector('input').checked);
+        saveInputs();
+      });
+    });
+
+    commentInput.addEventListener('blur', saveInputs);
+    prevBtn.addEventListener('click', () => { saveInputs(); if (currentIndex > 0) { currentIndex--; updateDisplay(); } });
+    nextBtn.addEventListener('click', () => { saveInputs(); if (currentIndex < filteredCards.length - 1) { currentIndex++; updateDisplay(); } });
+    document.getElementById('exportBtn').addEventListener('click', exportReviews);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target === commentInput) return;
+      if (e.key === 'ArrowLeft' && currentIndex > 0) { saveInputs(); currentIndex--; updateDisplay(); }
+      else if (e.key === 'ArrowRight' && currentIndex < filteredCards.length - 1) { saveInputs(); currentIndex++; updateDisplay(); }
+      else if (e.key === '1') saveReview('up');
+      else if (e.key === '2') saveReview('meh');
+      else if (e.key === '3') saveReview('down');
+    });
+
+    updateDisplay();
+    updateFilterCounts();
+  </script>
+</body>
+</html>
