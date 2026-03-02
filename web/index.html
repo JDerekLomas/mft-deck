@@ -364,6 +364,162 @@
       margin: 0 2px;
     }
 
+    /* View toggle */
+    .view-toggle {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .view-btn {
+      padding: 8px 20px;
+      border: 1px solid #333;
+      background: transparent;
+      color: #777;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-family: 'Playfair Display', serif;
+      transition: all 0.2s;
+    }
+
+    .view-btn.active {
+      border-color: #86efac;
+      color: #86efac;
+      background: rgba(134, 239, 172, 0.08);
+    }
+
+    /* Gallery grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .gallery-card {
+      cursor: pointer;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      display: block;
+      border-radius: 10px;
+    }
+
+    .gallery-card .gallery-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 20px 8px 8px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.8));
+      font-size: 0.7rem;
+      color: #ddd;
+      text-align: center;
+      border-radius: 0 0 10px 10px;
+    }
+
+    /* Fullscreen modal */
+    .card-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0,0,0,0.92);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .card-modal.open {
+      display: flex;
+    }
+
+    .card-modal img {
+      max-height: 85vh;
+      max-width: 90vw;
+      object-fit: contain;
+      border-radius: 14px;
+      box-shadow: 0 20px 80px rgba(0,0,0,0.8);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      background: none;
+      border: none;
+      color: #888;
+      font-size: 2rem;
+      cursor: pointer;
+      z-index: 1001;
+      line-height: 1;
+    }
+
+    .modal-close:hover { color: #fff; }
+
+    .modal-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.08);
+      border: none;
+      color: #ccc;
+      font-size: 2rem;
+      padding: 20px 14px;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+
+    .modal-nav:hover { background: rgba(255,255,255,0.15); color: #fff; }
+    .modal-nav.prev { left: 16px; }
+    .modal-nav.next { right: 16px; }
+
+    .modal-info {
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .modal-info .name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: #fff;
+    }
+
+    .modal-info .meta {
+      color: #888;
+      font-size: 0.8rem;
+      margin-top: 4px;
+    }
+
+    .modal-hint {
+      position: absolute;
+      bottom: 16px;
+      text-align: center;
+      width: 100%;
+      color: #555;
+      font-size: 0.75rem;
+    }
+
+    .modal-hint kbd {
+      background: #2a2a2a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin: 0 2px;
+    }
+
     @media (max-width: 900px) {
       .review-area {
         flex-direction: column;
@@ -374,6 +530,10 @@
       }
       .rating-panel {
         max-width: 100%;
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        gap: 10px;
       }
     }
   </style>
@@ -397,16 +557,39 @@
         <button class="category-btn" data-cat="mode_cards">Ways to Play</button>
       </div>
 
-      <div class="filter-buttons">
+      <div class="filter-buttons" id="filterButtons">
         <button class="filter-btn active" data-filter="all">All</button>
         <button class="filter-btn" data-filter="unreviewed">Unreviewed</button>
         <button class="filter-btn" data-filter="up">Approved</button>
         <button class="filter-btn" data-filter="meh">Needs Work</button>
         <button class="filter-btn" data-filter="down">Rejected</button>
       </div>
+
+      <div class="view-toggle">
+        <button class="view-btn active" data-view="gallery">Gallery</button>
+        <button class="view-btn" data-view="review">Review</button>
+      </div>
     </header>
 
-    <div class="review-area">
+    <!-- Gallery Grid View -->
+    <div class="gallery-grid" id="galleryGrid"></div>
+
+    <!-- Card Modal -->
+    <div class="card-modal" id="cardModal">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <button class="modal-nav prev" id="modalPrev">&#8249;</button>
+      <button class="modal-nav next" id="modalNext">&#8250;</button>
+      <img id="modalImage" src="" alt="">
+      <div class="modal-info">
+        <div class="name" id="modalName"></div>
+        <div class="meta" id="modalMeta"></div>
+      </div>
+      <div class="modal-hint">
+        <kbd>&larr;</kbd> <kbd>&rarr;</kbd> navigate &nbsp; <kbd>Esc</kbd> close
+      </div>
+    </div>
+
+    <div class="review-area" id="reviewArea" style="display: none;">
       <div class="card-wrapper">
         <img class="card-image" id="cardImage" src="" alt="">
         <div class="card-name" id="cardName"></div>
@@ -757,7 +940,101 @@
     nextBtn.addEventListener('click', () => { saveInputs(); if (currentIndex < filteredCards.length - 1) { currentIndex++; updateDisplay(); } });
     document.getElementById('exportBtn').addEventListener('click', exportReviews);
 
+    // --- View toggle ---
+    let currentView = 'gallery';
+    const galleryGrid = document.getElementById('galleryGrid');
+    const reviewArea = document.getElementById('reviewArea');
+    const filterButtons = document.getElementById('filterButtons');
+    const cardModal = document.getElementById('cardModal');
+    const modalImage = document.getElementById('modalImage');
+    const modalName = document.getElementById('modalName');
+    const modalMeta = document.getElementById('modalMeta');
+    let modalIndex = 0;
+    let modalOpen = false;
+
+    document.querySelectorAll('.view-btn').forEach(btn => btn.addEventListener('click', () => {
+      currentView = btn.dataset.view;
+      document.querySelectorAll('.view-btn').forEach(b => b.classList.toggle('active', b === btn));
+      if (currentView === 'gallery') {
+        galleryGrid.style.display = 'grid';
+        reviewArea.style.display = 'none';
+        filterButtons.style.display = 'none';
+        renderGallery();
+      } else {
+        galleryGrid.style.display = 'none';
+        reviewArea.style.display = 'flex';
+        filterButtons.style.display = 'flex';
+        updateDisplay();
+      }
+    }));
+
+    function renderGallery() {
+      const galCards = currentCategory === 'all' ? cards : cards.filter(c => c.category === currentCategory);
+      galleryGrid.innerHTML = galCards.map((card, i) => `
+        <div class="gallery-card" data-gallery-index="${i}">
+          <img src="assets/${card.id}.png" alt="${card.name}" loading="lazy">
+          <div class="gallery-label">${card.name}</div>
+        </div>
+      `).join('');
+
+      galleryGrid.querySelectorAll('.gallery-card').forEach(el => {
+        el.addEventListener('click', () => {
+          modalIndex = parseInt(el.dataset.galleryIndex);
+          openModal(galCards);
+        });
+      });
+    }
+
+    function openModal(galCards) {
+      modalOpen = true;
+      const card = galCards[modalIndex];
+      modalImage.src = `assets/${card.id}.png`;
+      modalImage.alt = card.name;
+      modalName.textContent = card.name;
+      modalMeta.textContent = `${categoryNames[card.category] || card.category} \u2022 ${card.id}`;
+      cardModal.classList.add('open');
+
+      // Store galCards reference for navigation
+      cardModal._galCards = galCards;
+    }
+
+    function closeModal() {
+      modalOpen = false;
+      cardModal.classList.remove('open');
+    }
+
+    function modalNav(delta) {
+      const galCards = cardModal._galCards;
+      if (!galCards) return;
+      modalIndex = Math.max(0, Math.min(galCards.length - 1, modalIndex + delta));
+      const card = galCards[modalIndex];
+      modalImage.src = `assets/${card.id}.png`;
+      modalImage.alt = card.name;
+      modalName.textContent = card.name;
+      modalMeta.textContent = `${categoryNames[card.category] || card.category} \u2022 ${card.id}`;
+    }
+
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    document.getElementById('modalPrev').addEventListener('click', () => modalNav(-1));
+    document.getElementById('modalNext').addEventListener('click', () => modalNav(1));
+    cardModal.addEventListener('click', (e) => { if (e.target === cardModal) closeModal(); });
+
+    // Update category filter to also re-render gallery
+    const origCatHandler = document.querySelectorAll('.category-btn');
+    origCatHandler.forEach(btn => btn.addEventListener('click', () => {
+      if (currentView === 'gallery') renderGallery();
+    }));
+
+    // Override keyboard handler for modal
+    document.removeEventListener('keydown', arguments.callee);
     document.addEventListener('keydown', (e) => {
+      if (modalOpen) {
+        if (e.key === 'Escape') closeModal();
+        else if (e.key === 'ArrowLeft') modalNav(-1);
+        else if (e.key === 'ArrowRight') modalNav(1);
+        return;
+      }
+      if (currentView !== 'review') return;
       if (e.target === commentInput) return;
       if (e.key === 'ArrowLeft' && currentIndex > 0) { saveInputs(); currentIndex--; updateDisplay(); }
       else if (e.key === 'ArrowRight' && currentIndex < filteredCards.length - 1) { saveInputs(); currentIndex++; updateDisplay(); }
@@ -766,7 +1043,9 @@
       else if (e.key === '3') saveReview('down');
     });
 
-    updateDisplay();
+    // Initial render
+    filterButtons.style.display = 'none';
+    renderGallery();
     updateFilterCounts();
   </script>
 </body>
